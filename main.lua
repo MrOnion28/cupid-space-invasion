@@ -8,7 +8,7 @@ local lasers = {}
 local width,height = 800,600
 local wall_thickness = 1
 local boss = nil
-local boss_spawned = false
+local next_boss_time = 30
 local walls = {{ x = 0, y = 0, w = width, h = wall_thickness },
   { x = 0, y = height - wall_thickness, w = width, h = wall_thickness }}
 local elapsed = 0
@@ -75,7 +75,7 @@ function makeEnemy()
     vy = 110
     hp = 0
     w = 32
-    h = 32   
+    h = 32
   end
   local num = love.math.random(0,height-h)
   local enemy = {x=width,y=num,vx=vx,vy = vy,w=w,h=h,enemy_type = enemy_type,hp = hp}
@@ -112,7 +112,7 @@ local function startGame()
   lasers = {}
   state = "playing"
   boss = nil
-  boss_spawned = false
+  next_boss_time = 30
 end
 function love.update(dt)
   cupid.update(dt)
@@ -120,14 +120,15 @@ function love.update(dt)
     elapsed = elapsed + dt
     tt = tt + dt
     req_t = math.max(0.3, 2 - tt * 0.01)
-    if tt < 30 or (tt>31 and boss_spawned == false)then
-        if elapsed >= req_t then
-            makeEnemy()
-            elapsed = elapsed - req_t
+    if tt >= next_boss_time then
+        if not boss then
+            boss = {x = width,y = height / 2 - 48,vx = -50,vy = 0,w = 96,h = 96,hp = 36}
         end
-    elseif not boss_spawned then
-        boss = {x = width,y = height / 2 - 48,vx = -50,vy = 0,w = 96,h = 96,hp = 36}
-        boss_spawned = true
+        next_boss_time = next_boss_time + 30
+    end
+    if not boss and elapsed >= req_t then
+        makeEnemy()
+        elapsed = elapsed - req_t
     end
     if tt > high_score then
       high_score = tt
@@ -149,7 +150,7 @@ function love.update(dt)
         elseif enemy.y + enemy.h >= height - wall_thickness then
           enemy.y = height - wall_thickness - enemy.h
           enemy.vy = -math.abs(enemy.vy)
-        end       
+        end
         if enemy.x + enemy.w < 0 then
             table.remove(enemies, i)
             play(sounds.life_lost)
@@ -197,6 +198,7 @@ function love.update(dt)
         lives = 0
       elseif boss.hp <= 0 then
         boss = nil
+        elapsed = 0
         play(sounds.enemy_ded)
       end
     end
