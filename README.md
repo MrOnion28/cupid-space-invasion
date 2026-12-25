@@ -1,6 +1,6 @@
 # Space Invasion
 
-[![Space Invasion](https://cupid.hackclub.com/api/games/hyjen3fkz7/thumbnail.png?v=76d6451df86b)](https://cupid.hackclub.com/play/hyjen3fkz7)
+[![Space Invasion](https://cupid.hackclub.com/api/games/hyjen3fkz7/thumbnail.png?v=6bac79ac0249)](https://cupid.hackclub.com/play/hyjen3fkz7)
 
 This is a game where you are are fighting against enemies who are trying to destroy you. You can shoot lasers by using space and move up and down the screen by using W/up arrow for up and S/down arrow to move down.
 
