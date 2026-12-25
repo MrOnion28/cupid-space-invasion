@@ -250,6 +250,7 @@ function love.draw()
     drawCentered("Space Invaders", 190, big_font)
     drawCentered("Press space to shoot lasers at the enemies", 270, font)
     drawCentered("W or up arrow to move up and S or down arrow to move down", 300, font)
+    drawCentered("Press space to start", 300, font)
   elseif state == "dead" then
     drawCentered("Game over", 190, big_font)
     drawCentered("Time: " .. string.format("%.1f", tt), 270, font)
@@ -257,5 +258,3 @@ function love.draw()
     drawCentered("Press Space to play again.", 330, font)
   end
 end
-
-
